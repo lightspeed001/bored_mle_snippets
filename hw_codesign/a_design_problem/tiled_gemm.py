@@ -1,5 +1,6 @@
 @triton.jit
-def gemm_tile(A, B, C, M: tl.constexpr, N: tl.constexpr, K: tl.constexpr,
+def gemm_tile(A, B, C,
+			  M: tl.constexpr, N: tl.constexpr, K: tl.constexpr,
               BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr):
     # One logical program owns one output tile. “Logical” is doing important work here.
     pid_m = tl.program_id(0)
